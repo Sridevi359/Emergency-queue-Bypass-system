@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Emergency Queue Bypass System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+<i class="fa-solid fa-hospital"></i>
+
+<h1>Emergency Queue Bypass System</h1>
+
+</div>
+
+<div class="header-right">
+
+<button id="themeBtn">
+
+🌙 Dark Mode
+
+</button>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<h2>
+
+AI Powered Smart Hospital Queue Management
+
+</h2>
+
+<p>
+
+Automatically identifies emergency patients and places them
+at the highest priority in the queue.
+
+</p>
+
+</section>
+
+<section class="dashboard">
+
+<div class="card">
+
+<h2 id="totalPatients">
+
+0
+
+</h2>
+
+<p>Total Patients</p>
+
+</div>
+
+<div class="card critical">
+
+<h2 id="criticalPatients">
+
+0
+
+</h2>
+
+<p>Critical</p>
+
+</div>
+
+<div class="card urgent">
+
+<h2 id="urgentPatients">
+
+0
+
+</h2>
+
+<p>Urgent</p>
+
+</div>
+
+<div class="card moderate">
+
+<h2 id="moderatePatients">
+
+0
+
+</h2>
+
+<p>Moderate</p>
+
+</div>
+
+<div class="card normal">
+
+<h2 id="normalPatients">
+
+0
+
+</h2>
+
+<p>Normal</p>
+
+</div>
+
+</section>
+
+<section class="container">
+
+<h2>
+
+Patient Registration
+
+</h2>
+
+<form id="patientForm">
+
+<div class="grid">
+
+<div>
+
+<label>
+
+Patient Name
+
+</label>
+
+<input
+type="text"
+id="name"
+placeholder="Enter patient name"
+required>
+
+</div>
+
+<div>
+
+<label>
+
+Age
+
+</label>
+
+<input
+type="number"
+id="age"
+placeholder="Age"
+required>
+
+</div>
+
+<div>
+
+<label>
+
+Gender
+
+</label>
+
+<select id="gender">
+
+<option>Male</option>
+
+<option>Female</option>
+
+<option>Other</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>
+
+Phone Number
+
+</label>
+
+<input
+type="text"
+id="phone"
+placeholder="Phone Number">
+
+</div>
+
+<div>
+
+<label>
+
+Blood Group
+
+</label>
+
+<select id="bloodGroup">
+
+<option>A+</option>
+
+<option>A-</option>
+
+<option>B+</option>
+
+<option>B-</option>
+
+<option>AB+</option>
+
+<option>AB-</option>
+
+<option>O+</option>
+
+<option>O-</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>
+
+Weight (kg)
+
+</label>
+
+<input
+type="number"
+id="weight"
+placeholder="Weight">
+
+</div>
+
+<div>
+
+<label>
+
+Height (cm)
+
+</label>
+
+<input
+type="number"
+id="height"
+placeholder="Height">
+
+</div>
+
+<div>
+
+<label>
+
+Temperature (°C)
+
+</label>
+
+<input
+type="number"
+step="0.1"
+id="temperature"
+placeholder="36.5">
+
+</div>
+<div>
+
+<label>
+
+Blood Pressure
+
+</label>
+
+<input
+type="text"
+id="bp"
+placeholder="120/80">
+
+</div>
+
+<div>
+
+<label>
+
+Heart Rate (BPM)
+
+</label>
+
+<input
+type="number"
+id="heartRate"
+placeholder="Heart Rate">
+
+</div>
+
+<div>
+
+<label>
+
+Pulse Rate
+
+</label>
+
+<input
+type="number"
+id="pulseRate"
+placeholder="Pulse Rate">
+
+</div>
+
+<div>
+
+<label>
+
+SpO₂ (%)
+
+</label>
+
+<input
+type="number"
+id="spo2"
+placeholder="98">
+
+</div>
+
+<div>
+
+<label>
+
+Blood Sugar
+
+</label>
+
+<input
+type="number"
+id="sugar"
+placeholder="Blood Sugar">
+
+</div>
+
+<div>
+
+<label>
+
+Pregnant
+
+</label>
+
+<select id="pregnant">
+
+<option>No</option>
+
+<option>Yes</option>
+
+</select>
+
+</div>
+
+</div>
+
+<hr>
+
+<h2>
+
+Symptoms
+
+</h2>
+
+<label>
+
+Select Main Symptom
+
+</label>
+
+<select id="symptom">
+
+<optgroup label="🔴 Critical">
+
+<option>Heart Attack Symptoms</option>
+
+<option>Chest Pain</option>
+
+<option>Difficulty Breathing</option>
+
+<option>Stroke Symptoms</option>
+
+<option>Unconscious</option>
+
+<option>Heavy Bleeding</option>
+
+<option>Snake Bite</option>
+
+<option>Major Accident</option>
+
+<option>Road Accident</option>
+
+<option>Poisoning</option>
+
+<option>Electric Shock</option>
+
+<option>Severe Burns</option>
+
+<option>Cardiac Arrest</option>
+
+</optgroup>
+
+<optgroup label="🟠 Urgent">
+
+<option>High Fever</option>
+
+<option>Fracture</option>
+
+<option>Asthma Attack</option>
+
+<option>Pregnancy Emergency</option>
+
+<option>Severe Allergy</option>
+
+<option>Dengue Symptoms</option>
+
+<option>Typhoid Symptoms</option>
+
+<option>Severe Vomiting</option>
+
+<option>Kidney Pain</option>
+
+<option>Appendicitis</option>
+
+</optgroup>
+
+<optgroup label="🟡 Moderate">
+
+<option>Fever</option>
+
+<option>Cold</option>
+
+<option>Cough</option>
+
+<option>Headache</option>
+
+<option>Migraine</option>
+
+<option>Back Pain</option>
+
+<option>Neck Pain</option>
+
+<option>Body Pain</option>
+
+<option>Ear Pain</option>
+
+<option>Eye Infection</option>
+
+<option>Diarrhea</option>
+
+<option>Vomiting</option>
+
+<option>Sore Throat</option>
+
+<option>Stomach Pain</option>
+
+<option>Tooth Pain</option>
+
+<option>Skin Allergy</option>
+
+<option>Joint Pain</option>
+
+<option>Viral Fever</option>
+
+<option>Food Poisoning</option>
+
+<option>Dehydration</option>
+
+</optgroup>
+
+<optgroup label="🟢 Normal">
+
+<option>Regular Checkup</option>
+
+<option>Vaccination</option>
+
+<option>Follow Up</option>
+
+<option>Medical Certificate</option>
+
+<option>Lab Test</option>
+
+<option>Blood Test</option>
+
+<option>Eye Checkup</option>
+
+<option>Dental Checkup</option>
+
+</optgroup>
+
+</select>
+
+<br><br>
+
+<label>
+
+Describe Symptoms
+
+</label>
+
+<textarea
+
+id="description"
+
+rows="5"
+
+placeholder="Explain patient condition...">
+
+</textarea>
+
+<br><br>
+
+<label>
+
+Pain Level
+
+</label>
+
+<input
+
+type="range"
+
+min="1"
+
+max="10"
+
+value="1"
+
+id="pain">
+
+<span id="painValue">
+
+1
+
+</span>
+
+<hr>
+
+<h2>
+
+Existing Diseases
+
+</h2>
+
+<div class="checkbox-grid">
+
+<label><input type="checkbox" value="Diabetes"> Diabetes</label>
+
+<label><input type="checkbox" value="High BP"> High BP</label>
+
+<label><input type="checkbox" value="Heart Disease"> Heart Disease</label>
+
+<label><input type="checkbox" value="Asthma"> Asthma</label>
+
+<label><input type="checkbox" value="Kidney Disease"> Kidney Disease</label>
+
+<label><input type="checkbox" value="Cancer"> Cancer</label>
+
+<label><input type="checkbox" value="Epilepsy"> Epilepsy</label>
+
+<label><input type="checkbox" value="Thyroid"> Thyroid</label>
+
+<label><input type="checkbox" value="None"> None</label>
+<label>
+
+Medical History
+
+</label>
+
+<textarea
+
+id="history"
+
+rows="4"
+
+placeholder="Previous surgeries, allergies, chronic diseases...">
+
+</textarea>
+
+<hr>
+
+<h2>
+
+👨‍⚕ Assign Doctor
+
+</h2>
+
+<select id="doctor">
+
+<option>General Physician</option>
+
+<option>Emergency Doctor</option>
+
+<option>Cardiologist</option>
+
+<option>Neurologist</option>
+
+<option>Orthopedic</option>
+
+<option>Pulmonologist</option>
+
+<option>Gynecologist</option>
+
+<option>Pediatrician</option>
+
+<option>Dermatologist</option>
+
+<option>ENT Specialist</option>
+
+</select>
+
+<br><br>
+
+<button
+type="submit"
+class="registerBtn">
+
+Register Patient
+
+</button>
+
+</form>
+
+</section>
+
+<section class="container">
+
+<h2>
+
+📊 Hospital Dashboard
+
+</h2>
+
+<div class="dashboard2">
+
+<div class="dashCard">
+
+<h3 id="completedPatients">
+
+0
+
+</h3>
+
+<p>
+
+Completed Patients
+
+</p>
+
+</div>
+
+<div class="dashCard">
+
+<h3 id="averageWaiting">
+
+0 mins
+
+</h3>
+
+<p>
+
+Average Waiting
+
+</p>
+
+</div>
+
+<div class="dashCard">
+
+<h3 id="doctorAvailable">
+
+10
+
+</h3>
+
+<p>
+
+Doctors Available
+
+</p>
+
+</div>
+
+<div class="dashCard">
+
+<h3 id="todayPatients">
+
+0
+
+</h3>
+
+<p>
+
+Today's Patients
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="container">
+
+<h2>
+
+🔍 Search Patient
+
+</h2>
+
+<input
+
+type="text"
+
+id="searchPatient"
+
+placeholder="Search by Name / Phone / Symptom">
+
+</section>
+
+<section class="container">
+
+<h2>
+
+🏥 Live Hospital Queue
+
+</h2>
+
+<div
+
+id="queue"
+
+class="queue">
+
+</div>
+
+</section>
+
+<section class="container">
+
+<h2>
+
+📜 Completed Patients
+
+</h2>
+
+<div
+
+id="completedQueue"
+
+class="queue">
+
+</div>
+
+</section>
+
+<div
+
+id="popup"
+
+class="popup">
+
+<div class="popupContent">
+
+<h2>
+
+🚨 Emergency Alert
+
+</h2>
+
+<p id="popupMessage">
+
+Critical Patient Arrived
+
+</p>
+
+<button
+id="closePopup">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+<audio
+
+id="alarm"
+
+preload="auto">
+
+<source
+src="emergency.mp3"
+type="audio/mpeg">
+
+</audio>
+<footer>
+
+<div class="footer-container">
+
+<div>
+
+<h3>
+
+🏥 Emergency Queue Bypass System
+
+</h3>
+
+<p>
+
+AI Powered Smart Hospital Queue Management
+
+</p>
+
+</div>
+
+<div>
+
+<h4>
+
+Quick Links
+
+</h4>
+
+<ul>
+
+<li>Home</li>
+
+<li>Patients</li>
+
+<li>Dashboard</li>
+
+<li>Emergency</li>
+
+</ul>
+
+</div>
+
+<div>
+
+<h4>
+
+Contact
+
+</h4>
+
+<p>
+
+📧 hospital@gmail.com
+
+</p>
+
+<p>
+
+📞 +91 9876543210
+
+</p>
+
+<p>
+
+📍 Andhra Pradesh
+
+</p>
+
+</div>
+
+</div>
+
+<hr>
+
+<p class="copyright">
+
+© 2026 Emergency Queue Bypass System
+
+</p>
+
+</footer>
+
+<!-- ============================= -->
+<!-- Firebase / Supabase Section -->
+<!-- ============================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="supabase.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
