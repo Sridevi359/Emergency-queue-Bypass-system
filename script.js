@@ -243,7 +243,6 @@ function sortQueue(){
         return new Date(a.created_at) - new Date(b.created_at);
     });
 
-    renderQueue();
 }
 /* ===========================================
    RENDER QUEUE
@@ -264,7 +263,7 @@ function renderQueue() {
         return;
     }
 
-    sortQueue();
+    
 
     patients.forEach((patient, index) => {
 
@@ -579,10 +578,3 @@ async function loadPatientsFromDB(){
     sortQueue();
     updateDashboard();
 }
-form.addEventListener("submit", async function(e){
-
-    console.log("Form Submitted");
-
-    e.preventDefault();
-
-});
